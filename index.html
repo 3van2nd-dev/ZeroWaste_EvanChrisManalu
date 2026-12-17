@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EVAN AI — Zero Waste Consultant</title>
+    <title>Evan AI — Zero Waste Consultant</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
@@ -151,28 +151,33 @@
                             </svg>
                         </div>
                     </div>
-                    <span class="font-display font-semibold text-[15px] tracking-tight text-white group-hover:text-emeraldGlow-300 transition">EVAN AI</span>
+                    <span class="font-display font-semibold text-[15px] tracking-tight text-white group-hover:text-emeraldGlow-300 transition">Evan AI</span>
                 </button>
 
                 <div class="flex items-center gap-1 text-slate-400">
                     <button onclick="toggleSearchInput()" title="Cari riwayat" class="p-1.5 rounded-lg hover:bg-white/[0.05] hover:text-slate-200 transition">
                         <i data-lucide="search" class="w-4 h-4"></i>
                     </button>
-                    <button onclick="toggleSidebar()" title="Tutup panel" class="p-1.5 rounded-lg hover:bg-white/[0.05] hover:text-slate-200 transition lg:hidden">
+                    <button onclick="toggleSidebar()" title="Tutup / Buka panel" class="p-1.5 rounded-lg hover:bg-white/[0.05] hover:text-slate-200 transition">
                         <i data-lucide="panel-left-close" class="w-4 h-4"></i>
                     </button>
                 </div>
             </div>
 
-            <!-- Input Pencarian Riwayat (Tersembunyi secara default agar tidak ramai) -->
+            <!-- Input Pencarian Riwayat -->
             <div id="sidebar-search-box" class="hidden px-1">
-                <input 
-                    type="text" 
-                    id="history-search-input" 
-                    oninput="filterChatHistory(this.value)"
-                    placeholder="Cari topik konsultasi..." 
-                    class="w-full bg-obsidian-950 border border-white/[0.08] focus:border-emeraldGlow-500/50 rounded-xl px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none"
-                >
+                <div class="relative flex items-center">
+                    <input 
+                        type="text" 
+                        id="history-search-input" 
+                        oninput="filterChatHistory(this.value)"
+                        placeholder="Cari topik konsultasi..." 
+                        class="w-full bg-obsidian-950 border border-white/[0.08] focus:border-emeraldGlow-500/50 rounded-xl pl-3 pr-7 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none"
+                    >
+                    <button type="button" id="clear-search-btn" onclick="clearHistorySearch()" title="Hapus pencarian" class="hidden absolute right-2 text-slate-400 hover:text-white text-xs">
+                        &times;
+                    </button>
+                </div>
             </div>
 
             <!-- Tombol '+ Konsultasi Baru' Berbingkai Halus -->
@@ -195,6 +200,13 @@
                     <i data-lucide="user-check" class="w-4 h-4"></i>
                     <span>Profil Karakter Evan</span>
                 </button>
+                <button onclick="openActionPlanModal()" id="nav-action-plan" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-slate-400 hover:bg-white/[0.04] hover:text-slate-200 text-xs font-medium transition">
+                    <span class="flex items-center gap-2.5">
+                        <i data-lucide="check-square" class="w-4 h-4"></i>
+                        <span>Rencana Aksi</span>
+                    </span>
+                    <span id="action-plan-badge" class="px-1.5 py-0.5 rounded-full text-[10px] bg-emeraldGlow-500/15 text-emeraldGlow-300 border border-emeraldGlow-400/25">0</span>
+                </button>
             </nav>
 
             <!-- Riwayat Percakapan Dikelompokkan Rapi -->
@@ -216,21 +228,24 @@
                 <p class="text-[11px] text-slate-400 leading-relaxed">
                     Mulai program bertahap bebas plastik & kompos mandiri bersama Evan.
                 </p>
-                <button onclick="triggerQuickPrompt('Buatkan saya program Tantangan 30 Hari Zero Waste bertahap dari minggu ke-1 hingga minggu ke-4 yang realistis untuk pemula di Indonesia.')" class="w-full py-1.5 px-3 rounded-lg bg-white/[0.05] hover:bg-emeraldGlow-500/20 border border-white/[0.08] hover:border-emeraldGlow-400/40 text-slate-200 hover:text-emeraldGlow-300 text-[11px] font-medium flex items-center justify-center gap-1.5 transition">
+                <button onclick="openChallengeModal()" class="w-full py-1.5 px-3 rounded-lg bg-white/[0.05] hover:bg-emeraldGlow-500/20 border border-white/[0.08] hover:border-emeraldGlow-400/40 text-slate-200 hover:text-emeraldGlow-300 text-[11px] font-medium flex items-center justify-center gap-1.5 transition">
                     <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-emeraldGlow-400"></i>
                     <span>Mulai Program</span>
                 </button>
             </div>
 
             <!-- Profil Pengguna Pojok Kiri Bawah -->
-            <div class="flex items-center justify-between px-1.5 py-1 rounded-xl hover:bg-white/[0.04] transition cursor-pointer" onclick="showToast('Akun Eco-Member aktif • Semua sesi tersimpan lokal', 'info')">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-7 h-7 rounded-full bg-gradient-to-br from-emeraldGlow-500 to-teal-700 flex items-center justify-center text-xs font-semibold text-obsidian-950">
-                        P
+            <div class="flex items-center justify-between px-1.5 py-1 rounded-xl hover:bg-white/[0.04] transition cursor-pointer" onclick="openUserProfileModal()">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div id="sidebar-user-avatar" class="w-7 h-7 rounded-full bg-gradient-to-br from-emeraldGlow-500 to-teal-700 flex items-center justify-center text-xs font-semibold text-obsidian-950 shrink-0">
+                        S
                     </div>
-                    <span class="text-xs font-medium text-slate-300">Sahabat Bumi</span>
+                    <div class="min-w-0">
+                        <div id="sidebar-user-name" class="text-xs font-medium text-slate-300 truncate">Sahabat Bumi</div>
+                        <div id="sidebar-user-level" class="text-[10px] text-emeraldGlow-400/80 truncate">Level: Pemula</div>
+                    </div>
                 </div>
-                <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-slate-500"></i>
+                <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i>
             </div>
         </div>
     </aside>
@@ -244,10 +259,10 @@
         <div class="aurora-beam absolute inset-0 z-0"></div>
         <div class="aurora-streak absolute -top-16 -right-16 w-[480px] h-[360px] z-0"></div>
 
-        <!-- Top Bar Minimalis (Hanya muncul tombol buka sidebar di mobile & tombol profil maskot mini saat chat aktif) -->
+        <!-- Top Bar Minimalis -->
         <header class="relative z-10 flex items-center justify-between px-4 sm:px-6 py-3 shrink-0">
             <div class="flex items-center gap-2">
-                <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] text-slate-300">
+                <button onclick="toggleSidebar()" id="open-sidebar-btn" title="Buka / Tutup Sidebar" class="p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] text-slate-300 lg:hidden">
                     <i data-lucide="menu" class="w-4 h-4"></i>
                 </button>
                 <span id="header-session-title" class="hidden text-xs font-medium text-slate-400 truncate max-w-[200px] sm:max-w-md">
@@ -278,7 +293,7 @@
                     <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full p-[2px] bg-gradient-to-b from-emeraldGlow-300/70 via-emeraldGlow-500/30 to-white/10 shadow-mascot-ring overflow-hidden">
                         <div class="w-full h-full rounded-full bg-gradient-to-b from-[#1E2E26] to-[#111915] flex items-end justify-center overflow-hidden relative">
                             
-                            <!-- SVG 3D Stylized Render Karakter Raka (Sesuai image_45558b.webp) -->
+                            <!-- SVG 3D Stylized Render Karakter Evan (Sesuai image_45558b.webp) -->
                             <svg viewBox="0 0 160 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
                                 <defs>
                                     <!-- 3D Skin Subsurface Scattering Gradient -->
@@ -397,7 +412,7 @@
 
                 <!-- Subjudul & Judul Utama (Persis Hierarki Referensi Echo AI) -->
                 <p class="text-sm font-medium text-emeraldGlow-300/80 tracking-wide mb-1.5">
-                    Welcome to EVAN AI
+                    Welcome to Evan AI
                 </p>
                 <h1 class="font-display font-semibold text-2xl sm:text-4xl text-white tracking-tight mb-8">
                     Apa yang Bisa Saya Bantu Hari Ini?
@@ -473,10 +488,33 @@
                     </div>
 
                     <!-- Baris Bawah: Tombol Cepat Kiri & Pemilih Mode + Kirim Kanan -->
-                    <div class="flex items-center justify-between pt-2.5 mt-1.5 border-t border-white/[0.04]">
+                    <div class="flex items-center justify-between pt-2.5 mt-1.5 border-t border-white/[0.04] relative">
                         
-                        <!-- Tombol Topik Cepat di Kiri Bawah Kotak -->
+                        <!-- Popover Template Pertanyaan Cepat -->
+                        <div id="templates-popover" class="hidden absolute bottom-12 left-0 w-72 sm:w-80 rounded-2xl bg-obsidian-900 border border-emeraldGlow-400/35 shadow-2xl p-2.5 z-30 space-y-1">
+                            <div class="px-2 py-1 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-emeraldGlow-300">
+                                <span>Template Konsultasi Cepat</span>
+                                <button type="button" onclick="toggleTemplatesPopover(false)" class="text-slate-400 hover:text-white">&times;</button>
+                            </div>
+                            <button type="button" onclick="selectTemplatePrompt('Buatkan rencana Audit Sampah Mingguan untuk rumah tangga saya lengkap dengan tabel kategori sampah.')" class="w-full text-left px-2.5 py-2 rounded-xl hover:bg-white/[0.06] text-xs text-slate-200 transition">
+                                📋 Audit Sampah Mingguan
+                            </button>
+                            <button type="button" onclick="selectTemplatePrompt('Pandu saya membuat kompos di apartemen atau kos tanpa halaman tanah dan tanpa bau.')" class="w-full text-left px-2.5 py-2 rounded-xl hover:bg-white/[0.06] text-xs text-slate-200 transition">
+                                🌱 Kompos Apartemen / Kos
+                            </button>
+                            <button type="button" onclick="selectTemplatePrompt('Berikan daftar substitusi produk plastik di dapur & kamar mandi yang hemat biaya di Indonesia.')" class="w-full text-left px-2.5 py-2 rounded-xl hover:bg-white/[0.06] text-xs text-slate-200 transition">
+                                🧴 Substitusi Plastik Dapur
+                            </button>
+                            <button type="button" onclick="selectTemplatePrompt('Susunkan checklist belanja curah (bulk store & pasar tradisional) bebas kemasan sekali pakai.')" class="w-full text-left px-2.5 py-2 rounded-xl hover:bg-white/[0.06] text-xs text-slate-200 transition">
+                                🧺 Itinerary Belanja Zero Waste
+                            </button>
+                        </div>
+
+                        <!-- Tombol Topik Cepat & Suara di Kiri Bawah Kotak -->
                         <div class="flex items-center gap-1 text-slate-400">
+                            <button type="button" onclick="toggleTemplatesPopover()" title="Template Konsultasi" class="p-1.5 rounded-lg hover:bg-white/[0.06] hover:text-emeraldGlow-300 transition">
+                                <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                            </button>
                             <button type="button" onclick="triggerQuickPrompt('Bantu saya memilah sampah berdasarkan kategori Bank Sampah dan residu di rumah.')" title="Pilah Sampah" class="p-1.5 rounded-lg hover:bg-white/[0.06] hover:text-emeraldGlow-300 transition">
                                 <i data-lucide="trash-2" class="w-4 h-4"></i>
                             </button>
@@ -485,6 +523,9 @@
                             </button>
                             <button type="button" onclick="triggerQuickPrompt('Apa saja manfaat dan cara membuat Eco-Enzyme dari kulit buah sisa dapur?')" title="Resep Eco-Enzyme" class="p-1.5 rounded-lg hover:bg-white/[0.06] hover:text-emeraldGlow-300 transition">
                                 <i data-lucide="flask-conical" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" id="voice-input-btn" onclick="toggleVoiceInput()" title="Input Suara (Bahasa Indonesia)" class="p-1.5 rounded-lg hover:bg-white/[0.06] hover:text-emeraldGlow-300 transition">
+                                <i data-lucide="mic" class="w-4 h-4"></i>
                             </button>
                         </div>
 
@@ -517,446 +558,216 @@
     </main>
 
     <!-- =====================================================================
-         FLOATING CHATBOT BUTTON & CONVERSATION WINDOW (Pojok Kanan Bawah)
+         MODAL PROFIL KARAKTER 3D EVAN (Full-Body Render Bersih & Elegan)
          ===================================================================== -->
-    <div id="floating-chatbot-root" class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end">
-        
-        <!-- Jendela Percakapan Floating Chatbot -->
-        <div id="floating-chat-window" class="hidden mb-3.5 w-[380px] max-w-[calc(100vw-2.25rem)] h-[520px] max-h-[calc(100vh-6.5rem)] rounded-3xl bg-obsidian-900/95 backdrop-blur-2xl border border-emeraldGlow-400/35 shadow-[0_20px_60px_-10px_rgba(0,0,0,0.85),0_0_32px_-6px_rgba(52,211,153,0.28)] flex flex-col overflow-hidden transition-all duration-300">
-            
-            <!-- Header Jendela Floating Chatbot (Tema Hijau Emerald & Putih) -->
-            <div class="px-4 py-3.5 bg-gradient-to-r from-emeraldGlow-600 via-emeraldGlow-500 to-teal-600 text-white flex items-center justify-between shrink-0 shadow-md">
-                <div class="flex items-center gap-2.5">
-                    <!-- Avatar Mini 3D Evan -->
-                    <div class="w-9 h-9 rounded-full bg-white p-[1.5px] shadow-sm overflow-hidden shrink-0">
-                        <div class="w-full h-full rounded-full bg-[#192620] overflow-hidden">
-                            <svg viewBox="0 0 160 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M18 160 C22 126, 46 114, 80 114 C114 114, 138 126, 142 160 Z" fill="#3E6E55"/>
-                                <path d="M48 115 C54 132, 106 132, 112 115" fill="none" stroke="#66A383" stroke-width="5" stroke-linecap="round"/>
-                                <rect x="65" y="94" width="30" height="24" fill="#D5956B"/>
-                                <path d="M46 61 C46 34, 114 34, 114 61 C114 91, 99 107, 80 107 C61 107, 46 91, 46 61 Z" fill="#F2BE98"/>
-                                <circle cx="63" cy="69" r="5.5" fill="#432310"/>
-                                <circle cx="61.5" cy="67.5" r="1.8" fill="#FFFFFF"/>
-                                <circle cx="97" cy="69" r="5.5" fill="#432310"/>
-                                <circle cx="95.5" cy="67.5" r="1.8" fill="#FFFFFF"/>
-                                <path d="M68 90.5 Q80 97.5 92 90.5" fill="none" stroke="#99523E" stroke-width="3.2" stroke-linecap="round"/>
-                                <path d="M42 66 C39 38, 54 17, 81 17 C107 17, 121 37, 118 66 C115 54, 110 46, 104 43 C100 49, 93 52, 86 47 C81 53, 72 54, 65 47 C58 53, 51 51, 47 45 C44 51, 43 58, 42 66 Z" fill="#1F1B19"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-1.5">
-                            <h3 class="font-display font-bold text-sm tracking-tight text-white">EVAN AI</h3>
-                            <span class="px-1.5 py-0.5 rounded-full bg-white/20 text-[9px] font-semibold uppercase tracking-wider text-white">Live</span>
-                        </div>
-                        <p class="text-[11px] text-emerald-50 flex items-center gap-1">
-                            <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-                            <span>Konsultan Zero Waste</span>
-                        </p>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-1">
-                    <button type="button" onclick="resetFloatingChat()" title="Mulai ulang obrolan" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
-                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                    </button>
-                    <button type="button" onclick="toggleFloatingChat()" title="Tutup jendela chat" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Area Pesan Scrollable Floating Chatbot -->
-            <div id="floating-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3.5 bg-obsidian-950/90 scroll-smooth">
-                <!-- Pesan sambutan awal dari Evan dirender otomatis -->
-            </div>
-
-            <!-- Form Input Bawah Floating Chatbot -->
-            <form id="floating-chat-form" onsubmit="handleFloatingChatSubmit(event)" class="p-3 bg-obsidian-900 border-t border-white/[0.08] flex items-center gap-2 shrink-0">
-                <input 
-                    type="text" 
-                    id="floating-chat-input" 
-                    placeholder="Tulis pertanyaan zero waste..." 
-                    autocomplete="off"
-                    class="flex-1 bg-white text-slate-900 placeholder-slate-400 text-xs sm:text-[13px] px-3.5 py-2.5 rounded-xl border border-emeraldGlow-500/40 focus:outline-none focus:ring-2 focus:ring-emeraldGlow-400 transition"
-                >
-                <button 
-                    type="submit" 
-                    id="floating-chat-send"
-                    title="Kirim pesan"
-                    class="w-10 h-10 rounded-xl bg-emeraldGlow-500 hover:bg-emeraldGlow-400 text-white flex items-center justify-center shadow-md transition shrink-0 disabled:opacity-40 disabled:pointer-events-none"
-                >
-                    <i data-lucide="send" class="w-4 h-4"></i>
+    <div id="mascot-modal" onclick="handleModalBackdropClick(event, 'mascot-modal')" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="bg-obsidian-900 border border-white/[0.09] rounded-3xl max-w-md w-full p-6 relative shadow-2xl overflow-hidden">
+                <button onclick="startConsultationFromMascot()" class="w-full py-2.5 rounded-xl bg-emeraldGlow-500 hover:bg-emeraldGlow-400 text-obsidian-950 font-semibold text-xs transition">
+                    Mulai Konsultasi dengan Evan
                 </button>
-            </form>
+            </div>
         </div>
-
-        <!-- Tombol Floating Action Button (FAB) Pojok Kanan Bawah -->
-        <button 
-            type="button" 
-            id="floating-chat-fab"
-            onclick="toggleFloatingChat()" 
-            aria-label="Buka EVAN AI Chatbot"
-            class="group relative flex items-center gap-2.5 pl-2.5 pr-4 py-2 rounded-full bg-gradient-to-r from-emeraldGlow-600 to-emeraldGlow-500 hover:from-emeraldGlow-500 hover:to-emeraldGlow-400 text-white border-2 border-white/90 shadow-[0_10px_30px_rgba(16,185,129,0.45)] hover:shadow-[0_14px_36px_rgba(52,211,153,0.65)] transition-all duration-300 hover:-translate-y-0.5"
-        >
-            <!-- Avatar Evan 3D di dalam FAB -->
-            <div class="relative w-9 h-9 rounded-full bg-white p-[1.5px] overflow-hidden shrink-0">
-                <div class="w-full h-full rounded-full bg-[#192620] overflow-hidden">
-                    <svg viewBox="0 0 160 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M18 160 C22 126, 46 114, 80 114 C114 114, 138 126, 142 160 Z" fill="#3E6E55"/>
-                        <path d="M48 115 C54 132, 106 132, 112 115" fill="none" stroke="#66A383" stroke-width="5" stroke-linecap="round"/>
-                        <rect x="65" y="94" width="30" height="24" fill="#D5956B"/>
-                        <path d="M46 61 C46 34, 114 34, 114 61 C114 91, 99 107, 80 107 C61 107, 46 91, 46 61 Z" fill="#F2BE98"/>
-                        <circle cx="63" cy="69" r="5.5" fill="#432310"/>
-                        <circle cx="61.5" cy="67.5" r="1.8" fill="#FFFFFF"/>
-                        <circle cx="97" cy="69" r="5.5" fill="#432310"/>
-                        <circle cx="95.5" cy="67.5" r="1.8" fill="#FFFFFF"/>
-                        <path d="M68 90.5 Q80 97.5 92 90.5" fill="none" stroke="#99523E" stroke-width="3.2" stroke-linecap="round"/>
-                        <path d="M42 66 C39 38, 54 17, 81 17 C107 17, 121 37, 118 66 C115 54, 110 46, 104 43 C100 49, 93 52, 86 47 C81 53, 72 54, 65 47 C58 53, 51 51, 47 45 C44 51, 43 58, 42 66 Z" fill="#1F1B19"/>
-                    </svg>
-                </div>
-            </div>
-
-            <div class="text-left">
-                <div class="text-xs font-display font-bold tracking-tight leading-tight text-white">Tanya EVAN AI</div>
-                <div class="text-[10px] text-emerald-50 leading-tight">Konsultasi Zero Waste</div>
-            </div>
-
-            <!-- Indikator Status Online Hijau/Putih -->
-            <span class="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-300 border-2 border-emerald-700"></span>
-            </span>
-        </button>
     </div>
 
     <!-- =====================================================================
-         MODAL PROFIL KARAKTER 3D EVAN (Full-Body Render Bersih & Elegan)
+         MODAL PANDUAN RINGKAS 5R & TOPIK ZERO WASTE INTERAKTIF
          ===================================================================== -->
-    <div id="mascot-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="bg-obsidian-900 border border-white/[0.09] rounded-3xl max-w-md w-full p-6 relative shadow-2xl overflow-hidden">
-            <!-- Aurora halus di sudut modal -->
-            <div class="absolute -top-12 -right-12 w-44 h-44 bg-emeraldGlow-500/20 rounded-full blur-2xl pointer-events-none"></div>
-
-            <button onclick="closeMascotModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-slate-400 hover:text-white transition">
+    <div id="guide-modal" onclick="handleModalBackdropClick(event, 'guide-modal')" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="bg-obsidian-900 border border-white/[0.09] rounded-3xl max-w-xl w-full p-6 relative shadow-2xl max-h-[88vh] flex flex-col">
+            <button onclick="closeGuideModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-slate-400 hover:text-white transition">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
 
-            <div class="flex flex-col items-center text-center">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emeraldGlow-500/15 text-emeraldGlow-300 border border-emeraldGlow-400/30 mb-3">
-                    Maskot & Pendamping AI
-                </span>
+            <div class="flex items-center gap-2.5 mb-4 shrink-0">
+                <div class="w-8 h-8 rounded-xl bg-emeraldGlow-500/15 border border-emeraldGlow-400/30 flex items-center justify-center text-emeraldGlow-400">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-semibold text-base text-white">Panduan Praktis Zero Waste</h3>
+                    <p class="text-xs text-slate-400">Pilih kategori di bawah untuk langsung berkonsultasi dengan Evan</p>
+                </div>
+            </div>
 
-                <!-- Ilustrasi 3D Full-Body Raka (Hoodie Hijau Hutan, Chino Krem, Sepatu Putih) -->
-                <div class="w-40 h-56 my-2 animate-float-3d">
-                    <svg viewBox="0 0 160 230" class="w-full h-full drop-shadow-[0_14px_24px_rgba(0,0,0,0.6)]" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <radialGradient id="fbSkin3D" cx="45%" cy="35%" r="60%">
-                                <stop offset="0%" stop-color="#FFE0C8"/>
-                                <stop offset="60%" stop-color="#F0BA92"/>
-                                <stop offset="100%" stop-color="#C6845C"/>
-                            </radialGradient>
-                            <linearGradient id="fbHoodie3D" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#589374"/>
-                                <stop offset="50%" stop-color="#3D6C53"/>
-                                <stop offset="100%" stop-color="#223F30"/>
-                            </linearGradient>
-                            <linearGradient id="fbChino3D" x1="0" y1="0" x2="1" y2="0">
-                                <stop offset="0%" stop-color="#E5D3B3"/>
-                                <stop offset="50%" stop-color="#D2BC94"/>
-                                <stop offset="100%" stop-color="#B59B70"/>
-                            </linearGradient>
-                        </defs>
-
-                        <!-- Bayangan Lantai 3D -->
-                        <ellipse cx="80" cy="221" rx="38" ry="5.5" fill="#34D399" opacity="0.18"/>
-
-                        <!-- Sepatu Sneakers Putih 3D -->
-                        <path d="M53 211 L72 211 L73 219 C73 221.5, 51 221.5, 51 218 C51 214, 52 211, 53 211 Z" fill="#F8FAFC"/>
-                        <path d="M51 217.5 L73 217.5" stroke="#94A3B8" stroke-width="1.5"/>
-                        <path d="M88 211 L107 211 C108 211, 109 214, 109 218 C109 221.5, 87 221.5, 87 219 L88 211 Z" fill="#F8FAFC"/>
-                        <path d="M87 217.5 L109 217.5" stroke="#94A3B8" stroke-width="1.5"/>
-
-                        <!-- Celana Chino Krem 3D -->
-                        <path d="M58 144 L102 144 L105 211 L88 211 L81 169 L79 169 L72 211 L55 211 Z" fill="url(#fbChino3D)"/>
-                        <line x1="63" y1="154" x2="63" y2="207" stroke="#A68B60" stroke-width="1" opacity="0.5"/>
-                        <line x1="97" y1="154" x2="97" y2="207" stroke="#A68B60" stroke-width="1" opacity="0.5"/>
-
-                        <!-- Lengan & Tangan Hoodie -->
-                        <path d="M50 86 C41 96, 39 120, 41 141 L51 141 C52 123, 53 106, 55 96 Z" fill="url(#fbHoodie3D)"/>
-                        <rect x="40.5" y="138" width="11" height="5" rx="2" fill="#234232"/>
-                        <path d="M42 143 C41 151, 49 152, 50 143 Z" fill="url(#fbSkin3D)"/>
-
-                        <path d="M110 86 C119 96, 121 120, 119 141 L109 141 C108 123, 107 106, 105 96 Z" fill="url(#fbHoodie3D)"/>
-                        <rect x="108.5" y="138" width="11" height="5" rx="2" fill="#234232"/>
-                        <path d="M110 143 C111 152, 119 151, 118 143 Z" fill="url(#fbSkin3D)"/>
-
-                        <!-- Badan Hoodie Hijau Hutan -->
-                        <path d="M51 84 C51 79, 109 79, 109 84 L106 144 L54 144 Z" fill="url(#fbHoodie3D)"/>
-                        <rect x="54" y="139" width="52" height="6" rx="2.5" fill="#234232"/>
-                        <!-- Kantong Kanguru -->
-                        <path d="M63 117 L97 117 L100 137 L60 137 Z" fill="#325C46" stroke="#223F30" stroke-width="1"/>
-                        <!-- Kerah & Tali Serut -->
-                        <path d="M61 82 C66 93, 94 93, 99 82" fill="#1C3427" stroke="#66A383" stroke-width="2.4"/>
-                        <line x1="72" y1="90" x2="71" y2="107" stroke="#234232" stroke-width="2.2" stroke-linecap="round"/>
-                        <line x1="88" y1="90" x2="89" y2="107" stroke="#234232" stroke-width="2.2" stroke-linecap="round"/>
-
-                        <!-- Leher -->
-                        <rect x="72" y="69" width="16" height="15" rx="5" fill="#D5956B"/>
-
-                        <!-- Kepala 3D -->
-                        <ellipse cx="55" cy="53" rx="4.5" ry="7" fill="#E6B089"/>
-                        <ellipse cx="105" cy="53" rx="4.5" ry="7" fill="#E6B089"/>
-                        <path d="M57 44 C57 26, 103 26, 103 44 C103 63, 93 74, 80 74 C67 74, 57 63, 57 44 Z" fill="url(#fbSkin3D)"/>
-
-                        <!-- Alis & Mata Cokelat -->
-                        <path d="M63 43 Q68.5 41 73.5 42.5" fill="none" stroke="#1E1916" stroke-width="2.3" stroke-linecap="round"/>
-                        <path d="M86.5 42.5 Q91.5 41 97 43" fill="none" stroke="#1E1916" stroke-width="2.3" stroke-linecap="round"/>
-                        <circle cx="68.5" cy="50" r="4" fill="#FFFFFF"/>
-                        <circle cx="68.5" cy="50" r="2.8" fill="#432310"/>
-                        <circle cx="67.5" cy="48.8" r="1" fill="#FFFFFF"/>
-
-                        <circle cx="91.5" cy="50" r="4" fill="#FFFFFF"/>
-                        <circle cx="91.5" cy="50" r="2.8" fill="#432310"/>
-                        <circle cx="90.5" cy="48.8" r="1" fill="#FFFFFF"/>
-
-                        <!-- Hidung & Senyum -->
-                        <path d="M80 51 L78.8 57.5 Q80 58.8 81.2 57.5" fill="none" stroke="#C4825A" stroke-width="1.6" stroke-linecap="round"/>
-                        <path d="M72.5 63.5 Q80 68.5 87.5 63.5" fill="none" stroke="#99523E" stroke-width="2" stroke-linecap="round"/>
-
-                        <!-- Rambut Hitam Pendek Berlapis -->
-                        <path d="M55 47 C53 28, 63 16, 80 16 C97 16, 107 28, 105 47 C103 39, 99 35, 95 33 C92 37, 87 38, 83 35 C79 39, 73 39, 69 35 C65 38, 61 37, 58 34 C56 38, 56 42, 55 47 Z" fill="#1F1B19"/>
-                        <path d="M68 18 L73 13 L79 17 L85 12 L91 18" fill="#1F1B19"/>
-                    </svg>
+            <div class="space-y-2.5 text-xs overflow-y-auto pr-1">
+                <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <span class="px-2 py-0.5 rounded-md bg-emeraldGlow-500/20 text-emeraldGlow-300 font-bold shrink-0">1</span>
+                        <div>
+                            <div class="font-semibold text-white">Prinsip 5R (Refuse, Reduce, Reuse, Recycle, Rot)</div>
+                            <p class="text-slate-400 mt-0.5">Urutan prioritas menolak kemasan sekali pakai, mengurangi konsumsi, hingga mengomposkan sisa organik.</p>
+                        </div>
+                    </div>
+                    <button onclick="consultGuideTopic('Jelaskan penerapan praktis hierarki 5R (Refuse, Reduce, Reuse, Recycle, Rot) untuk aktivitas harian saya di rumah dan kantor.')" class="shrink-0 px-3 py-1.5 rounded-xl bg-emeraldGlow-500/15 hover:bg-emeraldGlow-500 text-emeraldGlow-300 hover:text-obsidian-950 border border-emeraldGlow-400/30 font-medium transition">
+                        Konsultasikan Topik Ini
+                    </button>
                 </div>
 
-                <h3 class="font-display font-semibold text-lg text-white">Evan — Konsultan Zero Waste</h3>
-                <p class="text-xs text-slate-400 leading-relaxed mt-1.5 mb-4">
-                    Pendamping pribadi kamu untuk transisi gaya hidup minim sampah secara realistis, hemat biaya, dan sesuai ekosistem pengelolaan sampah di Indonesia.
-                </p>
-
-                <div class="grid grid-cols-3 gap-2 w-full text-center mb-4">
-                    <div class="p-2.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
-                        <div class="text-xs font-semibold text-emeraldGlow-300">5R</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">Prinsip Inti</div>
+                <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <span class="px-2 py-0.5 rounded-md bg-emeraldGlow-500/20 text-emeraldGlow-300 font-bold shrink-0">2</span>
+                        <div>
+                            <div class="font-semibold text-white">Kompos Rumah Lahan Sempit</div>
+                            <p class="text-slate-400 mt-0.5">Metode Takakura, Ember Tumpuk, dan Bokashi untuk mengolah sisa sayur dan kulit buah tanpa bau menyengat.</p>
+                        </div>
                     </div>
-                    <div class="p-2.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
-                        <div class="text-xs font-semibold text-emeraldGlow-300">Lokal</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">Konteks RI</div>
-                    </div>
-                    <div class="p-2.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
-                        <div class="text-xs font-semibold text-emeraldGlow-300">Intensif</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5">Bertahap</div>
-                    </div>
+                    <button onclick="consultGuideTopic('Pandu saya memilih dan memulai metode kompos rumah lahan sempit (Takakura atau Ember Tumpuk) langkah demi langkah.')" class="shrink-0 px-3 py-1.5 rounded-xl bg-emeraldGlow-500/15 hover:bg-emeraldGlow-500 text-emeraldGlow-300 hover:text-obsidian-950 border border-emeraldGlow-400/30 font-medium transition">
+                        Konsultasikan Topik Ini
+                    </button>
                 </div>
 
-                <button onclick="closeMascotModal()" class="w-full py-2.5 rounded-xl bg-emeraldGlow-500 hover:bg-emeraldGlow-400 text-obsidian-950 font-semibold text-xs transition">
-                    Lanjut Konsultasi dengan Evan
-                </button>
+                <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <span class="px-2 py-0.5 rounded-md bg-emeraldGlow-500/20 text-emeraldGlow-300 font-bold shrink-0">3</span>
+                        <div>
+                            <div class="font-semibold text-white">Audit Sampah Rumah Tangga</div>
+                            <p class="text-slate-400 mt-0.5">Memetakan sumber sampah plastik, kertas, dan organik terbanyak selama 7 hari untuk solusi paling berdampak.</p>
+                        </div>
+                    </div>
+                    <button onclick="consultGuideTopic('Bantu saya melakukan Audit Sampah Rumah Tangga selama 7 hari untuk menemukan sumber sampah terbesar saya.')" class="shrink-0 px-3 py-1.5 rounded-xl bg-emeraldGlow-500/15 hover:bg-emeraldGlow-500 text-emeraldGlow-300 hover:text-obsidian-950 border border-emeraldGlow-400/30 font-medium transition">
+                        Konsultasikan Topik Ini
+                    </button>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <span class="px-2 py-0.5 rounded-md bg-emeraldGlow-500/20 text-emeraldGlow-300 font-bold shrink-0">4</span>
+                        <div>
+                            <div class="font-semibold text-white">Belanja Curah & Pasar Tradisional</div>
+                            <p class="text-slate-400 mt-0.5">Strategi membawa wadah guna ulang, tas kain, dan botol isi ulang agar terbebas dari sampah sachet.</p>
+                        </div>
+                    </div>
+                    <button onclick="consultGuideTopic('Berikan strategi dan perlengkapan wajib untuk belanja curah di bulk store maupun pasar tradisional tanpa kantong plastik.')" class="shrink-0 px-3 py-1.5 rounded-xl bg-emeraldGlow-500/15 hover:bg-emeraldGlow-500 text-emeraldGlow-300 hover:text-obsidian-950 border border-emeraldGlow-400/30 font-medium transition">
+                        Konsultasikan Topik Ini
+                    </button>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <span class="px-2 py-0.5 rounded-md bg-emeraldGlow-500/20 text-emeraldGlow-300 font-bold shrink-0">5</span>
+                        <div>
+                            <div class="font-semibold text-white">Daur Ulang & Bank Sampah</div>
+                            <p class="text-slate-400 mt-0.5">Cara membersihkan, memilah kode plastik, dan menyetorkan kemasan anorganik ke Bank Sampah lokal.</p>
+                        </div>
+                    </div>
+                    <button onclick="consultGuideTopic('Bagaimana cara memilah dan menyiapkan sampah anorganik (plastik, kardus, kaca, kaleng) agar diterima Bank Sampah?')" class="shrink-0 px-3 py-1.5 rounded-xl bg-emeraldGlow-500/15 hover:bg-emeraldGlow-500 text-emeraldGlow-300 hover:text-obsidian-950 border border-emeraldGlow-400/30 font-medium transition">
+                        Konsultasikan Topik Ini
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- =====================================================================
-         MODAL PANDUAN RINGKAS 5R ZERO WASTE
+         MODAL TANTANGAN 30 HARI ZERO WASTE TRACKER
          ===================================================================== -->
-    <div id="guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-        <div class="bg-obsidian-900 border border-white/[0.09] rounded-3xl max-w-lg w-full p-6 relative shadow-2xl">
-            <button onclick="closeGuideModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-slate-400 hover:text-white transition">
+    <div id="challenge-modal" onclick="handleModalBackdropClick(event, 'challenge-modal')" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="bg-obsidian-900 border border-white/[0.09] rounded-3xl max-w-lg w-full p-6 relative shadow-2xl max-h-[88vh] flex flex-col">
+            <button onclick="closeChallengeModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-slate-400 hover:text-white transition">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div class="flex items-center gap-2.5 mb-3 shrink-0">
+                <div class="w-8 h-8 rounded-xl bg-emeraldGlow-500/15 border border-emeraldGlow-400/30 flex items-center justify-center text-emeraldGlow-400">
+                    <i data-lucide="sprout" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-semibold text-base text-white">Tantangan 30 Hari Zero Waste</h3>
+                    <p class="text-xs text-slate-400">Centang target mingguan yang sudah kamu selesaikan</p>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="mb-4 p-3 rounded-2xl bg-white/[0.03] border border-white/[0.06] shrink-0">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="text-slate-300 font-medium">Progres Tantangan</span>
+                    <span id="challenge-progress-text" class="text-emeraldGlow-300 font-semibold">0% (0/8)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-obsidian-950 overflow-hidden">
+                    <div id="challenge-progress-bar" class="h-full bg-gradient-to-r from-emeraldGlow-600 to-emeraldGlow-400 transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Daftar Milestone Interaktif -->
+            <div id="challenge-checklist" class="space-y-2 overflow-y-auto pr-1 text-xs mb-4">
+                <!-- Dirender via JS -->
+            </div>
+
+            <button onclick="askEvanChallengeTip()" class="w-full py-2.5 rounded-xl bg-emeraldGlow-500 hover:bg-emeraldGlow-400 text-obsidian-950 font-semibold text-xs flex items-center justify-center gap-1.5 transition shrink-0">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>Minta Tips Evan untuk Target Berikutnya</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL RENCANA AKSI ZERO WASTE TERSIMPAN
+         ===================================================================== -->
+    <div id="action-plan-modal" onclick="handleModalBackdropClick(event, 'action-plan-modal')" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="bg-obsidian-900 border border-white/[0.09] rounded-3xl max-w-lg w-full p-6 relative shadow-2xl max-h-[85vh] flex flex-col">
+            <button onclick="closeActionPlanModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-slate-400 hover:text-white transition">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div class="flex items-center gap-2.5 mb-4 shrink-0">
+                <div class="w-8 h-8 rounded-xl bg-emeraldGlow-500/15 border border-emeraldGlow-400/30 flex items-center justify-center text-emeraldGlow-400">
+                    <i data-lucide="check-square" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-semibold text-base text-white">Rencana Aksi Zero Waste</h3>
+                    <p class="text-xs text-slate-400">Catatan langkah praktis yang kamu simpan dari saran Evan</p>
+                </div>
+            </div>
+
+            <div id="action-plan-list" class="space-y-2 overflow-y-auto pr-1 text-xs flex-1">
+                <!-- Dirender via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL PROFIL PENGGUNA & PREFERENSI ECO-MEMBER
+         ===================================================================== -->
+    <div id="user-profile-modal" onclick="handleModalBackdropClick(event, 'user-profile-modal')" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="bg-obsidian-900 border border-white/[0.09] rounded-3xl max-w-md w-full p-6 relative shadow-2xl">
+            <button onclick="closeUserProfileModal()" class="absolute top-4 right-4 p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-slate-400 hover:text-white transition">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
 
             <div class="flex items-center gap-2.5 mb-4">
                 <div class="w-8 h-8 rounded-xl bg-emeraldGlow-500/15 border border-emeraldGlow-400/30 flex items-center justify-center text-emeraldGlow-400">
-                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <i data-lucide="user-cog" class="w-4 h-4"></i>
                 </div>
                 <div>
-                    <h3 class="font-display font-semibold text-base text-white">Hierarki 5R Zero Waste</h3>
-                    <p class="text-xs text-slate-400">Panduan urutan prioritas mengurangi sampah</p>
+                    <h3 class="font-display font-semibold text-base text-white">Profil & Preferensi Eco-Member</h3>
+                    <p class="text-xs text-slate-400">Sesuaikan pengalaman konsultasi EVAN AI</p>
                 </div>
             </div>
 
-            <div class="space-y-2.5 text-xs">
-                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-start gap-3">
-                    <span class="px-2 py-0.5 rounded-md bg-emeraldGlow-500/20 text-emeraldGlow-300 font-bold">1</span>
-                    <div>
-                        <div class="font-semibold text-white">Refuse (Tolak)</div>
-                        <p class="text-slate-400 mt-0.5">Tolak sedotan plastik, kantong kresek, alat makan sekali pakai saat pesan makanan, dan brosur tak perlu.</p>
-                    </div>
-                </div>
-                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-start gap-3">
-                    <span class="px-2 py-0.5 rounded-md bg-emeraldGlow-500/20 text-emeraldGlow-300 font-bold">2</span>
-                    <div>
-                        <div class="font-semibold text-white">Reduce (Kurangi)</div>
-                        <p class="text-slate-400 mt-0.5">Beli sesuai kebutuhan, pilih kemasan ukuran besar/curah (bulk store) untuk mengurangi sampah sachet.</p>
-                    </div>
-                </div>
-                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-start gap-3">
-                    <span class="px-2 py-0.5 rounded-md bg-emeraldGlow-500/20 text-emeraldGlow-300 font-bold">3</span>
-                    <div>
-                        <div class="font-semibold text-white">Reuse (Gunakan Ulang)</div>
-                        <p class="text-slate-400 mt-0.5">Gunakan botol minum, kotak makan, tas kain lipat, dan manfaatkan ulang toples kaca selai/kopi.</p>
-                    </div>
-                </div>
-                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-start gap-3">
-                    <span class="px-2 py-0.5 rounded-md bg-emeraldGlow-500/20 text-emeraldGlow-300 font-bold">4</span>
-                    <div>
-                        <div class="font-semibold text-white">Recycle (Daur Ulang)</div>
-                        <p class="text-slate-400 mt-0.5">Cuci dan pilah plastik PET, kardus, kaleng, dan kaca untuk disetor ke Bank Sampah atau pelapak lokal.</p>
-                    </div>
-                </div>
-                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-start gap-3">
-                    <span class="px-2 py-0.5 rounded-md bg-emeraldGlow-500/20 text-emeraldGlow-300 font-bold">5</span>
-                    <div>
-                        <div class="font-semibold text-white">Rot (Komposkan)</div>
-                        <p class="text-slate-400 mt-0.5">Olah sisa sayur, kulit buah, dan ampas kopi menjadi kompos takakura, biopori, atau eco-enzyme.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- =====================================================================
-         FLOATING N8N AI CHATBOT WIDGET (GREEN & WHITE THEME)
-         ===================================================================== -->
-    <div id="n8n-widget-root" class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-[9999] flex flex-col items-end font-sans">
-        
-        <!-- Jendela Percakapan Floating Chatbot -->
-        <div 
-            id="n8n-chat-window" 
-            role="dialog"
-            aria-label="Raka Zero Waste Assistant Chat"
-            class="hidden mb-3.5 w-[380px] max-w-[calc(100vw-32px)] h-[520px] max-h-[calc(100vh-110px)] bg-white text-slate-800 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.45)] border border-emerald-200 flex-col overflow-hidden transition-all duration-200 origin-bottom-right"
-        >
-            <!-- Header Hijau Botani & Putih -->
-            <div class="bg-gradient-to-r from-emerald-700 via-emerald-600 to-emerald-500 text-white px-4 py-3.5 flex items-center justify-between shrink-0 shadow-sm">
-                <div class="flex items-center gap-3 min-w-0">
-                    <!-- Avatar Mini Maskot 3D Raka -->
-                    <div class="relative w-10 h-10 rounded-full bg-white p-0.5 shadow-sm shrink-0">
-                        <div class="w-full h-full rounded-full bg-emerald-50 overflow-hidden flex items-end justify-center">
-                            <svg viewBox="0 0 160 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M18 160 C22 126, 46 114, 80 114 C114 114, 138 126, 142 160 Z" fill="#3E6E55"/>
-                                <path d="M48 115 C54 132, 106 132, 112 115" fill="none" stroke="#66A383" stroke-width="5" stroke-linecap="round"/>
-                                <rect x="65" y="94" width="30" height="24" fill="#D5956B"/>
-                                <path d="M46 61 C46 34, 114 34, 114 61 C114 91, 99 107, 80 107 C61 107, 46 91, 46 61 Z" fill="#F2BE98"/>
-                                <circle cx="63" cy="69" r="5.5" fill="#432310"/>
-                                <circle cx="61.5" cy="67.5" r="1.8" fill="#FFFFFF"/>
-                                <circle cx="97" cy="69" r="5.5" fill="#432310"/>
-                                <circle cx="95.5" cy="67.5" r="1.8" fill="#FFFFFF"/>
-                                <path d="M68 90.5 Q80 97.5 92 90.5" fill="none" stroke="#99523E" stroke-width="3.2" stroke-linecap="round"/>
-                                <path d="M42 66 C39 38, 54 17, 81 17 C107 17, 121 37, 118 66 C115 54, 110 46, 104 43 C100 49, 93 52, 86 47 C81 53, 72 54, 65 47 C58 53, 51 51, 47 45 C44 51, 43 58, 42 66 Z" fill="#1F1B19"/>
-                            </svg>
-                        </div>
-                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-lime-300 ring-2 ring-emerald-600"></span>
-                    </div>
-
-                    <div class="min-w-0">
-                        <h3 class="font-display font-semibold text-sm text-white truncate">Raka Zero Waste Assistant</h3>
-                        <p class="text-[11px] text-emerald-100 flex items-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-lime-300 animate-pulse"></span>
-                            <span>Online • Konsultan AI</span>
-                        </p>
-                    </div>
+            <form onsubmit="saveUserProfile(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block text-slate-300 font-medium mb-1.5">Nama Tampilan</label>
+                    <input type="text" id="profile-name-input" required maxlength="30" class="w-full bg-obsidian-950 border border-white/[0.1] focus:border-emeraldGlow-400/60 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none">
                 </div>
 
-                <!-- Tombol Reset & Tutup -->
-                <div class="flex items-center gap-1 shrink-0">
-                    <button 
-                        type="button" 
-                        onclick="resetN8nChat()" 
-                        title="Mulai ulang percakapan"
-                        class="p-1.5 rounded-lg text-emerald-100 hover:text-white hover:bg-white/15 transition"
-                    >
-                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                <div>
+                    <label class="block text-slate-300 font-medium mb-1.5">Tingkat Pengalaman Zero Waste</label>
+                    <select id="profile-level-input" class="w-full bg-obsidian-950 border border-white/[0.1] focus:border-emeraldGlow-400/60 rounded-xl px-3.5 py-2.5 text-slate-100 focus:outline-none">
+                        <option value="Pemula">Pemula — Baru mulai mengurangi plastik</option>
+                        <option value="Menengah">Menengah — Sudah pilah sampah & bawa wadah</option>
+                        <option value="Lanjut">Lanjut — Rutin mengompos & gaya hidup minim residu</option>
+                    </select>
+                </div>
+
+                <div class="pt-2 flex flex-col gap-2">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-emeraldGlow-500 hover:bg-emeraldGlow-400 text-obsidian-950 font-semibold transition">
+                        Simpan Perubahan
                     </button>
-                    <button 
-                        type="button" 
-                        onclick="toggleN8nChat(false)" 
-                        title="Tutup obrolan"
-                        class="p-1.5 rounded-lg text-emerald-100 hover:text-white hover:bg-white/15 transition"
-                    >
-                        <i data-lucide="x" class="w-4 h-4"></i>
+                    <button type="button" onclick="clearAllHistory()" class="w-full py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 text-red-300 font-medium transition">
+                        Hapus Semua Riwayat Percakapan
                     </button>
                 </div>
-            </div>
-
-            <!-- Area Daftar Pesan (Latar Putih Bersih) -->
-            <div id="n8n-messages-area" class="flex-1 bg-white overflow-y-auto p-4 space-y-3.5 scroll-smooth">
-                <!-- Pesan sambutan awal dan gelembung obrolan dirender di sini -->
-            </div>
-
-            <!-- Pil Pertanyaan Cepat -->
-            <div id="n8n-quick-pills" class="bg-emerald-50/70 border-t border-emerald-100 px-3 py-2 flex items-center gap-1.5 overflow-x-auto shrink-0">
-                <button 
-                    type="button" 
-                    onclick="sendN8nQuickMessage('Bagaimana cara memulai gaya hidup zero waste untuk pemula?')"
-                    class="whitespace-nowrap text-[11px] font-medium px-2.5 py-1 rounded-full bg-white hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 transition shadow-2xs"
-                >
-                    🌱 Mulai Zero Waste
-                </button>
-                <button 
-                    type="button" 
-                    onclick="sendN8nQuickMessage('Tips membuat kompos di rumah agar tidak bau?')"
-                    class="whitespace-nowrap text-[11px] font-medium px-2.5 py-1 rounded-full bg-white hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 transition shadow-2xs"
-                >
-                    ♻️ Tips Kompos
-                </button>
-                <button 
-                    type="button" 
-                    onclick="sendN8nQuickMessage('Pengganti plastik sekali pakai di dapur?')"
-                    class="whitespace-nowrap text-[11px] font-medium px-2.5 py-1 rounded-full bg-white hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 transition shadow-2xs"
-                >
-                    🥡 Kurangi Plastik
-                </button>
-            </div>
-
-            <!-- Form Input Pesan -->
-            <form id="n8n-chat-form" onsubmit="handleN8nSubmit(event)" class="bg-white border-t border-emerald-100 p-3 flex items-end gap-2 shrink-0">
-                <textarea 
-                    id="n8n-chat-input" 
-                    rows="1" 
-                    placeholder="Tulis pertanyaan zero waste kamu..." 
-                    class="flex-1 bg-slate-50 focus:bg-white text-slate-800 placeholder-slate-400 text-xs sm:text-[13px] rounded-xl px-3.5 py-2.5 border border-emerald-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none resize-none max-h-24 leading-relaxed"
-                    onkeydown="handleN8nKeydown(event)"
-                    oninput="autoResizeN8nInput(this)"
-                ></textarea>
-                <button 
-                    type="submit" 
-                    id="n8n-send-btn"
-                    title="Kirim pesan"
-                    class="w-10 h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white flex items-center justify-center shadow-sm transition shrink-0 disabled:opacity-45 disabled:pointer-events-none"
-                >
-                    <i data-lucide="send" class="w-4 h-4"></i>
-                </button>
             </form>
         </div>
-
-        <!-- Tombol Floating Launcher di Pojok Kanan Bawah -->
-        <button 
-            type="button" 
-            id="n8n-launcher-btn"
-            onclick="toggleN8nChat()"
-            aria-label="Buka Chatbot Konsultasi Zero Waste"
-            class="group relative flex items-center gap-2.5 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white px-4 py-3 sm:px-5 sm:py-3.5 rounded-full shadow-[0_10px_30px_rgba(16,185,129,0.45)] border-2 border-white/90 transition-all duration-300 hover:scale-105 active:scale-95"
-        >
-            <!-- Badge Status Hijau Terang -->
-            <span class="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-lime-300 border-2 border-emerald-600"></span>
-            </span>
-
-            <!-- Ikon Chat / Close Toggle -->
-            <span id="n8n-launcher-icon-open" class="flex items-center justify-center">
-                <i data-lucide="message-circle-heart" class="w-5 h-5 text-white"></i>
-            </span>
-            <span id="n8n-launcher-icon-close" class="hidden items-center justify-center">
-                <i data-lucide="chevron-down" class="w-5 h-5 text-white"></i>
-            </span>
-
-            <span id="n8n-launcher-label" class="font-display font-semibold text-xs sm:text-sm tracking-tight">
-                Tanya Raka AI
-            </span>
-        </button>
     </div>
 
     <!-- =====================================================================
@@ -965,9 +776,15 @@
     <script>
         // Konfigurasi n8n Production Webhook URL
         const N8N_WEBHOOK_URL = "https://n8n-hpmeqkzw1g43.eu7.sumopod.my.id/webhook/zero-waste-chat";
+        const STORAGE_KEYS = {
+            SESSIONS: "evan_ai_sessions_v1",
+            PROFILE: "evan_ai_profile_v1",
+            CHALLENGE: "evan_ai_challenge_v1",
+            ACTION_PLAN: "evan_ai_action_plan_v1"
+        };
 
-        // Data Sesi & Riwayat Percakapan (Dikelompokkan seperti referensi Echo AI)
-        let sessions = [
+        // Data Awal Sesi & Riwayat Percakapan
+        const DEFAULT_SESSIONS = [
             {
                 id: "session-audit-1",
                 title: "Audit sampah dapur & plastik...",
@@ -990,285 +807,87 @@
             }
         ];
 
+        const CHALLENGE_ITEMS = [
+            { id: "c1", week: "Minggu 1", title: "Tolak kantong kresek & sedotan plastik selama 7 hari penuh" },
+            { id: "c2", week: "Minggu 1", title: "Siapkan kit guna ulang (botol minum, kotak makan, tas kain lipat)" },
+            { id: "c3", week: "Minggu 2", title: "Pisahkan tempat sampah organik (basah) dan anorganik (kering) di dapur" },
+            { id: "c4", week: "Minggu 2", title: "Mulai wadah kompos dapur (Takakura / Ember Tumpuk / Biopori)" },
+            { id: "c5", week: "Minggu 3", title: "Ganti minimal 2 produk sekali pakai (sabun batang, sikat bambu, atau lap kain)" },
+            { id: "c6", week: "Minggu 3", title: "Belanja sayur atau kebutuhan pokok tanpa kemasan plastik sekali pakai" },
+            { id: "c7", week: "Minggu 4", title: "Buat 1 batch Eco-Enzyme dari kulit buah sisa dapur" },
+            { id: "c8", week: "Minggu 4", title: "Setorkan sampah anorganik terpilah ke Bank Sampah atau dropbox daur ulang" }
+        ];
+
+        let sessions = [];
+        let userProfile = { name: "Sahabat Bumi", level: "Pemula" };
+        let completedChallenges = [];
+        let savedActionPlans = [];
         let activeSessionId = null;
         let isGenerating = false;
         let isFloatingGenerating = false;
         let selectedMode = "coach";
+        let speechRecognition = null;
+        let isRecordingVoice = false;
 
+        // Hapus blok duplikat n8n lama agar tidak terjadi redeclaration const N8N_WEBHOOK_URL
         // Inisialisasi Aplikasi
         document.addEventListener("DOMContentLoaded", () => {
+            loadLocalState();
             lucide.createIcons();
             renderSidebarHistory();
+            renderUserProfileUI();
+            renderActionPlanBadge();
             initFloatingChat();
+            setupGlobalKeyboardShortcuts();
         });
 
-        // =====================================================================
-        // INTEGRASI FLOATING N8N AI CHATBOT WIDGET
-        // =====================================================================
-        const N8N_WEBHOOK_URL = "https://n8n-hpmeqkzw1g43.eu7.sumopod.my.id/webhook/zero-waste-chat";
-        let isN8nOpen = false;
-        let isN8nSending = false;
-        let lastFailedN8nMessage = "";
-
-        function initN8nChatbot() {
-            renderN8nWelcomeMessage();
-            lucide.createIcons();
-        }
-
-        function renderN8nWelcomeMessage() {
-            const area = document.getElementById("n8n-messages-area");
-            if (!area) return;
-            area.innerHTML = "";
-            appendN8nBotBubble(
-                "Halo! Saya **Raka**, asisten AI Zero Waste kamu 🌱\n\nAda yang ingin kamu konsultasikan seputar memilah sampah, kompos rumahan, atau mengurangi plastik sekali pakai hari ini?"
-            );
-        }
-
-        function toggleN8nChat(forceState) {
-            const chatWin = document.getElementById("n8n-chat-window");
-            const iconOpen = document.getElementById("n8n-launcher-icon-open");
-            const iconClose = document.getElementById("n8n-launcher-icon-close");
-            const label = document.getElementById("n8n-launcher-label");
-
-            isN8nOpen = typeof forceState === "boolean" ? forceState : !isN8nOpen;
-
-            if (isN8nOpen) {
-                chatWin.classList.remove("hidden");
-                chatWin.classList.add("flex");
-                iconOpen.classList.add("hidden");
-                iconClose.classList.remove("hidden");
-                iconClose.classList.add("flex");
-                label.textContent = "Tutup Chat";
-                setTimeout(() => {
-                    const input = document.getElementById("n8n-chat-input");
-                    if (input) input.focus();
-                    scrollN8nToBottom();
-                }, 60);
-            } else {
-                chatWin.classList.add("hidden");
-                chatWin.classList.remove("flex");
-                iconOpen.classList.remove("hidden");
-                iconClose.classList.add("hidden");
-                iconClose.classList.remove("flex");
-                label.textContent = "Tanya Raka AI";
-            }
-            lucide.createIcons();
-        }
-
-        function resetN8nChat() {
-            if (isN8nSending) return;
-            lastFailedN8nMessage = "";
-            renderN8nWelcomeMessage();
-            lucide.createIcons();
-        }
-
-        function autoResizeN8nInput(el) {
-            el.style.height = "auto";
-            el.style.height = Math.min(el.scrollHeight, 96) + "px";
-        }
-
-        function handleN8nKeydown(e) {
-            if (e.key === "Enter" && !e.shiftKey) {
-                e.preventDefault();
-                handleN8nSubmit(e);
-            }
-        }
-
-        function sendN8nQuickMessage(text) {
-            if (isN8nSending) return;
-            const input = document.getElementById("n8n-chat-input");
-            input.value = text;
-            handleN8nSubmit(new Event("submit"));
-        }
-
-        async function handleN8nSubmit(e) {
-            e.preventDefault();
-            if (isN8nSending) return;
-
-            const input = document.getElementById("n8n-chat-input");
-            const question = input.value.trim();
-            if (!question) return;
-
-            input.value = "";
-            input.style.height = "auto";
-
-            appendN8nUserBubble(question);
-            await sendMessageToN8n(question);
-        }
-
-        async function retryLastN8nMessage(btnEl) {
-            if (isN8nSending || !lastFailedN8nMessage) return;
-            const errorCard = btnEl.closest(".n8n-error-bubble");
-            if (errorCard) errorCard.remove();
-            await sendMessageToN8n(lastFailedN8nMessage);
-        }
-
-        async function sendMessageToN8n(userQuestion) {
-            isN8nSending = true;
-            setN8nComposerState(false);
-            const loaderId = appendN8nLoadingIndicator();
-
+        function loadLocalState() {
             try {
-                const response = await fetch(N8N_WEBHOOK_URL, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json"
-                    },
-                    body: JSON.stringify({
-                        message: userQuestion
-                    })
-                });
+                const storedSessions = localStorage.getItem(STORAGE_KEYS.SESSIONS);
+                sessions = storedSessions ? JSON.parse(storedSessions) : JSON.parse(JSON.stringify(DEFAULT_SESSIONS));
 
-                if (!response.ok) {
-                    throw new Error(`HTTP error ${response.status}`);
-                }
+                const storedProfile = localStorage.getItem(STORAGE_KEYS.PROFILE);
+                if (storedProfile) userProfile = JSON.parse(storedProfile);
 
-                const rawResponseText = await response.text();
-                let replyText = "";
+                const storedChallenge = localStorage.getItem(STORAGE_KEYS.CHALLENGE);
+                if (storedChallenge) completedChallenges = JSON.parse(storedChallenge);
 
-                if (rawResponseText) {
-                    try {
-                        const parsed = JSON.parse(rawResponseText);
-                        if (Array.isArray(parsed) && parsed.length > 0) {
-                            replyText = parsed[0].reply || parsed[0].output || parsed[0].text || "";
-                        } else if (parsed && typeof parsed === "object") {
-                            replyText = parsed.reply || parsed.output || parsed.text || "";
-                        } else if (typeof parsed === "string") {
-                            replyText = parsed;
-                        }
-                    } catch (jsonErr) {
-                        replyText = rawResponseText;
+                const storedActions = localStorage.getItem(STORAGE_KEYS.ACTION_PLAN);
+                if (storedActions) savedActionPlans = JSON.parse(storedActions);
+            } catch (e) {
+                sessions = JSON.parse(JSON.stringify(DEFAULT_SESSIONS));
+            }
+        }
+
+        function saveSessionsToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.SESSIONS, JSON.stringify(sessions));
+            } catch (e) {}
+        }
+
+        // Keyboard Shortcuts (Escape menutup semua modal & popover)
+        function setupGlobalKeyboardShortcuts() {
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    closeMascotModal();
+                    closeGuideModal();
+                    closeChallengeModal();
+                    closeActionPlanModal();
+                    closeUserProfileModal();
+                    toggleTemplatesPopover(false);
+                    const floatingWin = document.getElementById("floating-chat-window");
+                    if (floatingWin && !floatingWin.classList.contains("hidden")) {
+                        floatingWin.classList.add("hidden");
                     }
                 }
+            });
+        }
 
-                removeN8nLoadingIndicator(loaderId);
-
-                if (!replyText || !String(replyText).trim()) {
-                    throw new Error("Empty reply property from webhook");
-                }
-
-                lastFailedN8nMessage = "";
-                appendN8nBotBubble(String(replyText).trim());
-
-            } catch (error) {
-                console.error("n8n Chatbot Webhook Error:", error);
-                removeN8nLoadingIndicator(loaderId);
-                lastFailedN8nMessage = userQuestion;
-                appendN8nErrorBubble(
-                    "Maaf, koneksi ke server AI Raka sedang terganggu atau tidak merespons. Pastikan koneksi internetmu stabil lalu coba lagi ya."
-                );
-            } finally {
-                isN8nSending = false;
-                setN8nComposerState(true);
+        function handleModalBackdropClick(event, modalId) {
+            if (event.target && event.target.id === modalId) {
+                document.getElementById(modalId).classList.add("hidden");
+                document.getElementById(modalId).classList.remove("flex");
             }
-        }
-
-        function appendN8nUserBubble(text) {
-            const area = document.getElementById("n8n-messages-area");
-            const row = document.createElement("div");
-            row.className = "flex justify-end";
-            row.innerHTML = `
-                <div class="max-w-[82%] bg-emerald-600 text-white px-3.5 py-2.5 rounded-2xl rounded-br-xs text-xs sm:text-[13px] leading-relaxed shadow-xs whitespace-pre-wrap break-words">
-                    ${escapeHtml(text)}
-                </div>
-            `;
-            area.appendChild(row);
-            scrollN8nToBottom();
-        }
-
-        function appendN8nBotBubble(text) {
-            const area = document.getElementById("n8n-messages-area");
-            const row = document.createElement("div");
-            row.className = "flex items-start gap-2.5";
-
-            const formatted = formatN8nReplyHtml(text);
-
-            row.innerHTML = `
-                <div class="w-7 h-7 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-700 font-bold text-xs shrink-0 mt-0.5">
-                    R
-                </div>
-                <div class="max-w-[82%] bg-emerald-50/85 border border-emerald-200/80 text-slate-800 px-3.5 py-2.5 rounded-2xl rounded-tl-xs text-xs sm:text-[13px] leading-relaxed shadow-2xs break-words space-y-1.5">
-                    ${formatted}
-                </div>
-            `;
-            area.appendChild(row);
-            scrollN8nToBottom();
-        }
-
-        function appendN8nErrorBubble(errorMsg) {
-            const area = document.getElementById("n8n-messages-area");
-            const row = document.createElement("div");
-            row.className = "n8n-error-bubble flex items-start gap-2.5";
-            row.innerHTML = `
-                <div class="w-7 h-7 rounded-full bg-red-100 border border-red-200 flex items-center justify-center text-red-600 font-bold text-xs shrink-0 mt-0.5">
-                    !
-                </div>
-                <div class="max-w-[82%] bg-red-50 border border-red-200 text-red-800 px-3.5 py-2.5 rounded-2xl rounded-tl-xs text-xs leading-relaxed space-y-2">
-                    <p>${escapeHtml(errorMsg)}</p>
-                    <button 
-                        type="button" 
-                        onclick="retryLastN8nMessage(this)"
-                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-red-100 text-red-700 font-semibold border border-red-200 transition text-[11px]"
-                    >
-                        <i data-lucide="refresh-cw" class="w-3 h-3"></i>
-                        <span>Coba Lagi</span>
-                    </button>
-                </div>
-            `;
-            area.appendChild(row);
-            lucide.createIcons();
-            scrollN8nToBottom();
-        }
-
-        function appendN8nLoadingIndicator() {
-            const area = document.getElementById("n8n-messages-area");
-            const id = "n8n-loader-" + Date.now();
-            const row = document.createElement("div");
-            row.id = id;
-            row.className = "flex items-center gap-2.5";
-            row.innerHTML = `
-                <div class="w-7 h-7 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-700 font-bold text-xs shrink-0">
-                    R
-                </div>
-                <div class="bg-emerald-50 border border-emerald-200/80 px-3.5 py-2.5 rounded-2xl rounded-tl-xs flex items-center gap-1.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 typing-dot"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 typing-dot"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 typing-dot"></span>
-                    <span class="text-[11px] font-medium text-emerald-800 ml-1">Raka sedang mengetik...</span>
-                </div>
-            `;
-            area.appendChild(row);
-            scrollN8nToBottom();
-            return id;
-        }
-
-        function removeN8nLoadingIndicator(id) {
-            const el = document.getElementById(id);
-            if (el) el.remove();
-        }
-
-        function setN8nComposerState(enabled) {
-            const input = document.getElementById("n8n-chat-input");
-            const btn = document.getElementById("n8n-send-btn");
-            if (input) input.disabled = !enabled;
-            if (btn) btn.disabled = !enabled;
-            if (enabled && input && isN8nOpen) input.focus();
-        }
-
-        function scrollN8nToBottom() {
-            const area = document.getElementById("n8n-messages-area");
-            if (area) area.scrollTop = area.scrollHeight;
-        }
-
-        function formatN8nReplyHtml(raw) {
-            let safe = escapeHtml(raw);
-            safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-emerald-900">$1</strong>');
-            safe = safe.replace(/\*(.*?)\*/g, '<em>$1</em>');
-            return safe
-                .split(/\n{2,}/)
-                .map(block => `<p>${block.replace(/\n/g, "<br>")}</p>`)
-                .join("");
         }
 
         // Toast Notification (Pengganti alert)
@@ -1281,7 +900,7 @@
                 error: "bg-red-950/90 text-red-200 border-red-500/30"
             };
             el.className = `${styles[type] || styles.info} px-4 py-2.5 rounded-xl border backdrop-blur-md shadow-xl text-xs font-medium flex items-center gap-2 transition-all duration-300 pointer-events-auto`;
-            el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emeraldGlow-400"></span><span>${msg}</span>`;
+            el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emeraldGlow-400"></span><span>${escapeHtml(msg)}</span>`;
             container.appendChild(el);
             setTimeout(() => {
                 el.classList.add("opacity-0", "-translate-y-2");
@@ -1289,17 +908,42 @@
             }, 3000);
         }
 
-        // Toggle Sidebar Mobile
+        // Toggle Sidebar (Mendukung Mobile Drawer & Desktop Collapse)
         function toggleSidebar() {
             const sidebar = document.getElementById("left-sidebar");
             const backdrop = document.getElementById("sidebar-backdrop");
-            const isHidden = sidebar.classList.contains("-translate-x-full");
-            if (isHidden) {
-                sidebar.classList.remove("-translate-x-full");
-                backdrop.classList.remove("hidden");
+            const openBtn = document.getElementById("open-sidebar-btn");
+
+            if (window.innerWidth < 1024) {
+                const isHidden = sidebar.classList.contains("-translate-x-full");
+                if (isHidden) {
+                    sidebar.classList.remove("-translate-x-full");
+                    backdrop.classList.remove("hidden");
+                } else {
+                    sidebar.classList.add("-translate-x-full");
+                    backdrop.classList.add("hidden");
+                }
             } else {
-                sidebar.classList.add("-translate-x-full");
-                backdrop.classList.add("hidden");
+                const isCollapsed = sidebar.classList.contains("lg:hidden");
+                if (isCollapsed) {
+                    sidebar.classList.remove("lg:hidden");
+                    if (openBtn) openBtn.classList.add("lg:hidden");
+                } else {
+                    sidebar.classList.add("lg:hidden");
+                    if (openBtn) openBtn.classList.remove("lg:hidden");
+                }
+            }
+        }
+
+        // Switch Active Navigation Item
+        function switchNav(navKey) {
+            const navChat = document.getElementById("nav-chat");
+            if (navKey === "chat" && navChat) {
+                navChat.className = "w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white/[0.06] text-white text-xs font-medium transition";
+                if (window.innerWidth < 1024) {
+                    const sidebar = document.getElementById("left-sidebar");
+                    if (!sidebar.classList.contains("-translate-x-full")) toggleSidebar();
+                }
             }
         }
 
@@ -1311,13 +955,52 @@
             if (!box.classList.contains("hidden")) {
                 input.focus();
             } else {
-                input.value = "";
-                renderSidebarHistory();
+                clearHistorySearch();
             }
         }
 
+        function clearHistorySearch() {
+            const input = document.getElementById("history-search-input");
+            const clearBtn = document.getElementById("clear-search-btn");
+            if (input) input.value = "";
+            if (clearBtn) clearBtn.classList.add("hidden");
+            renderSidebarHistory("");
+        }
+
         function filterChatHistory(query) {
+            const clearBtn = document.getElementById("clear-search-btn");
+            if (clearBtn) {
+                if (query.trim().length > 0) clearBtn.classList.remove("hidden");
+                else clearBtn.classList.add("hidden");
+            }
             renderSidebarHistory(query.trim().toLowerCase());
+        }
+
+        // Pin / Unpin Sesi Riwayat
+        function togglePinSession(event, sessionId) {
+            event.stopPropagation();
+            const session = sessions.find(s => s.id === sessionId);
+            if (!session) return;
+            session.pinned = !session.pinned;
+            session.group = session.pinned ? "DISEMATKAN" : "HARI INI";
+            saveSessionsToStorage();
+            const query = document.getElementById("history-search-input")?.value.trim().toLowerCase() || "";
+            renderSidebarHistory(query);
+            showToast(session.pinned ? "Percakapan disematkan" : "Sematkan dilepas", "info");
+        }
+
+        // Hapus Sesi Riwayat
+        function deleteSession(event, sessionId) {
+            event.stopPropagation();
+            sessions = sessions.filter(s => s.id !== sessionId);
+            saveSessionsToStorage();
+            if (activeSessionId === sessionId) {
+                startNewChat();
+            } else {
+                const query = document.getElementById("history-search-input")?.value.trim().toLowerCase() || "";
+                renderSidebarHistory(query);
+            }
+            showToast("Riwayat percakapan dihapus", "info");
         }
 
         // Render Daftar Riwayat Percakapan di Sidebar
@@ -1326,13 +1009,17 @@
             container.innerHTML = "";
 
             const groups = ["DISEMATKAN", "HARI INI", "KEMARIN"];
+            let totalRendered = 0;
+
             groups.forEach(groupName => {
                 const items = sessions.filter(s => 
                     s.group === groupName && 
-                    s.title.toLowerCase().includes(filterQuery)
+                    (s.title.toLowerCase().includes(filterQuery) || 
+                     s.messages.some(m => m.text.toLowerCase().includes(filterQuery)))
                 );
 
                 if (items.length === 0) return;
+                totalRendered += items.length;
 
                 const section = document.createElement("div");
                 section.className = "space-y-1";
@@ -1349,26 +1036,37 @@
 
                 items.forEach(item => {
                     const isActive = item.id === activeSessionId;
-                    const btn = document.createElement("button");
-                    btn.onclick = () => loadSession(item.id);
-                    btn.className = `w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs transition group ${
+                    const row = document.createElement("div");
+                    row.onclick = () => loadSession(item.id);
+                    row.className = `w-full flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-xl text-xs transition cursor-pointer group ${
                         isActive 
                         ? "bg-white/[0.08] text-white font-medium" 
                         : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-200"
                     }`;
 
-                    btn.innerHTML = `
-                        <div class="flex items-center gap-2 min-w-0">
+                    row.innerHTML = `
+                        <div class="flex items-center gap-2 min-w-0 flex-1">
                             <i data-lucide="message-square" class="w-3.5 h-3.5 shrink-0 ${isActive ? 'text-emeraldGlow-400' : 'text-slate-500'}"></i>
                             <span class="truncate">${escapeHtml(item.title)}</span>
                         </div>
-                        ${item.pinned ? '<i data-lucide="pin" class="w-3 h-3 text-slate-600 shrink-0"></i>' : ''}
+                        <div class="flex items-center gap-0.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition shrink-0">
+                            <button type="button" onclick="togglePinSession(event, '${item.id}')" title="${item.pinned ? 'Lepas sematan' : 'Sematkan'}" class="p-1 rounded-md hover:bg-white/10 ${item.pinned ? 'text-emeraldGlow-400' : 'text-slate-500 hover:text-slate-200'}">
+                                <i data-lucide="pin" class="w-3 h-3"></i>
+                            </button>
+                            <button type="button" onclick="deleteSession(event, '${item.id}')" title="Hapus percakapan" class="p-1 rounded-md hover:bg-red-500/20 text-slate-500 hover:text-red-300">
+                                <i data-lucide="trash-2" class="w-3 h-3"></i>
+                            </button>
+                        </div>
                     `;
-                    section.appendChild(btn);
+                    section.appendChild(row);
                 });
 
                 container.appendChild(section);
             });
+
+            if (totalRendered === 0) {
+                container.innerHTML = `<div class="px-3 py-4 text-center text-[11px] text-slate-500">Tidak ada riwayat yang cocok.</div>`;
+            }
 
             lucide.createIcons();
         }
@@ -1382,7 +1080,6 @@
             document.getElementById("header-session-title").classList.add("hidden");
             renderSidebarHistory();
             
-            // Tutup sidebar jika di mobile
             const sidebar = document.getElementById("left-sidebar");
             if (!sidebar.classList.contains("-translate-x-full") && window.innerWidth < 1024) {
                 toggleSidebar();
@@ -1421,7 +1118,7 @@
             headerTitle.classList.remove("hidden");
         }
 
-        // Modal Profil Karakter 3D Raka
+        // Modal Profil Karakter 3D Evan
         function openMascotModal() {
             const modal = document.getElementById("mascot-modal");
             modal.classList.remove("hidden");
@@ -1433,8 +1130,13 @@
             modal.classList.add("hidden");
             modal.classList.remove("flex");
         }
+        function startConsultationFromMascot() {
+            closeMascotModal();
+            startNewChat();
+            triggerQuickPrompt("Halo Evan! Saya siap mulai berkonsultasi untuk menerapkan gaya hidup zero waste secara bertahap.");
+        }
 
-        // Modal Panduan 5R
+        // Modal Panduan 5R & Topik Interaktif
         function openGuideModal() {
             const modal = document.getElementById("guide-modal");
             modal.classList.remove("hidden");
@@ -1445,6 +1147,244 @@
             const modal = document.getElementById("guide-modal");
             modal.classList.add("hidden");
             modal.classList.remove("flex");
+        }
+        function consultGuideTopic(promptText) {
+            closeGuideModal();
+            triggerQuickPrompt(promptText);
+        }
+
+        // Modal Tantangan 30 Hari Zero Waste
+        function openChallengeModal() {
+            renderChallengeChecklist();
+            const modal = document.getElementById("challenge-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            lucide.createIcons();
+        }
+        function closeChallengeModal() {
+            const modal = document.getElementById("challenge-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+        function toggleChallengeItem(id) {
+            if (completedChallenges.includes(id)) {
+                completedChallenges = completedChallenges.filter(c => c !== id);
+            } else {
+                completedChallenges.push(id);
+            }
+            localStorage.setItem(STORAGE_KEYS.CHALLENGE, JSON.stringify(completedChallenges));
+            renderChallengeChecklist();
+        }
+        function renderChallengeChecklist() {
+            const listEl = document.getElementById("challenge-checklist");
+            const progText = document.getElementById("challenge-progress-text");
+            const progBar = document.getElementById("challenge-progress-bar");
+            if (!listEl) return;
+
+            const pct = Math.round((completedChallenges.length / CHALLENGE_ITEMS.length) * 100);
+            progText.textContent = `${pct}% (${completedChallenges.length}/${CHALLENGE_ITEMS.length})`;
+            progBar.style.width = `${pct}%`;
+
+            listEl.innerHTML = CHALLENGE_ITEMS.map(item => {
+                const checked = completedChallenges.includes(item.id);
+                return `
+                    <label onclick="toggleChallengeItem('${item.id}')" class="flex items-start gap-3 p-3 rounded-2xl border cursor-pointer transition ${
+                        checked 
+                        ? 'bg-emeraldGlow-500/10 border-emeraldGlow-400/35 text-slate-200' 
+                        : 'bg-white/[0.03] border-white/[0.06] hover:bg-white/[0.05] text-slate-300'
+                    }">
+                        <div class="w-4 h-4 rounded-md border mt-0.5 flex items-center justify-center shrink-0 ${
+                            checked ? 'bg-emeraldGlow-500 border-emeraldGlow-400 text-obsidian-950' : 'border-slate-500'
+                        }">
+                            ${checked ? '<i data-lucide="check" class="w-3 h-3 stroke-[3]"></i>' : ''}
+                        </div>
+                        <div class="flex-1">
+                            <span class="text-[10px] font-semibold uppercase tracking-wider text-emeraldGlow-400">${item.week}</span>
+                            <p class="mt-0.5 ${checked ? 'line-through text-slate-400' : 'text-slate-200'}">${escapeHtml(item.title)}</p>
+                        </div>
+                    </label>
+                `;
+            }).join("");
+            lucide.createIcons();
+        }
+        function askEvanChallengeTip() {
+            const nextItem = CHALLENGE_ITEMS.find(item => !completedChallenges.includes(item.id)) || CHALLENGE_ITEMS[0];
+            closeChallengeModal();
+            triggerQuickPrompt(`Saya sedang menjalani Tantangan 30 Hari Zero Waste (${nextItem.week}: "${nextItem.title}"). Berikan tips praktis agar saya berhasil melakukannya!`);
+        }
+
+        // Modal Rencana Aksi Zero Waste
+        function saveToActionPlan(elementId) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const rawText = el.innerText.trim();
+            const summary = rawText.length > 260 ? rawText.substring(0, 260) + "..." : rawText;
+
+            savedActionPlans.unshift({
+                id: "act-" + Date.now(),
+                text: summary,
+                done: false,
+                date: new Date().toLocaleDateString("id-ID", { day: "numeric", month: "short" })
+            });
+            localStorage.setItem(STORAGE_KEYS.ACTION_PLAN, JSON.stringify(savedActionPlans));
+            renderActionPlanBadge();
+            showToast("Disimpan ke Rencana Aksi Zero Waste!", "success");
+        }
+        function renderActionPlanBadge() {
+            const badge = document.getElementById("action-plan-badge");
+            if (badge) badge.textContent = savedActionPlans.length;
+        }
+        function openActionPlanModal() {
+            renderActionPlanList();
+            const modal = document.getElementById("action-plan-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            lucide.createIcons();
+        }
+        function closeActionPlanModal() {
+            const modal = document.getElementById("action-plan-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+        function toggleActionPlanItem(id) {
+            const item = savedActionPlans.find(a => a.id === id);
+            if (item) item.done = !item.done;
+            localStorage.setItem(STORAGE_KEYS.ACTION_PLAN, JSON.stringify(savedActionPlans));
+            renderActionPlanList();
+        }
+        function deleteActionPlanItem(id) {
+            savedActionPlans = savedActionPlans.filter(a => a.id !== id);
+            localStorage.setItem(STORAGE_KEYS.ACTION_PLAN, JSON.stringify(savedActionPlans));
+            renderActionPlanBadge();
+            renderActionPlanList();
+        }
+        function renderActionPlanList() {
+            const container = document.getElementById("action-plan-list");
+            if (!container) return;
+            if (savedActionPlans.length === 0) {
+                container.innerHTML = `
+                    <div class="p-6 text-center rounded-2xl bg-white/[0.02] border border-white/[0.06] text-slate-400">
+                        Belum ada rencana aksi yang disimpan. Klik tombol <strong>Simpan Aksi</strong> pada balasan Evan di ruang konsultasi untuk menyimpannya di sini.
+                    </div>
+                `;
+                return;
+            }
+            container.innerHTML = savedActionPlans.map(item => `
+                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-start justify-between gap-2.5">
+                    <button type="button" onclick="toggleActionPlanItem('${item.id}')" class="mt-0.5 w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${item.done ? 'bg-emeraldGlow-500 border-emeraldGlow-400 text-obsidian-950' : 'border-slate-500'}">
+                        ${item.done ? '<i data-lucide="check" class="w-3 h-3 stroke-[3]"></i>' : ''}
+                    </button>
+                    <div class="flex-1 min-w-0">
+                        <p class="leading-relaxed ${item.done ? 'line-through text-slate-500' : 'text-slate-200'}">${escapeHtml(item.text)}</p>
+                        <span class="text-[10px] text-slate-500 mt-1 block">Disimpan ${item.date}</span>
+                    </div>
+                    <button type="button" onclick="deleteActionPlanItem('${item.id}')" title="Hapus" class="p-1 rounded-lg hover:bg-red-500/20 text-slate-500 hover:text-red-300 shrink-0">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            `).join("");
+            lucide.createIcons();
+        }
+
+        // Modal Profil Pengguna & Preferensi
+        function openUserProfileModal() {
+            document.getElementById("profile-name-input").value = userProfile.name || "Sahabat Bumi";
+            document.getElementById("profile-level-input").value = userProfile.level || "Pemula";
+            const modal = document.getElementById("user-profile-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            lucide.createIcons();
+        }
+        function closeUserProfileModal() {
+            const modal = document.getElementById("user-profile-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+        function saveUserProfile(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById("profile-name-input").value.trim() || "Sahabat Bumi";
+            const levelVal = document.getElementById("profile-level-input").value;
+            userProfile = { name: nameVal, level: levelVal };
+            localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(userProfile));
+            renderUserProfileUI();
+            closeUserProfileModal();
+            showToast("Profil Eco-Member diperbarui!", "success");
+        }
+        function renderUserProfileUI() {
+            const avatarEl = document.getElementById("sidebar-user-avatar");
+            const nameEl = document.getElementById("sidebar-user-name");
+            const levelEl = document.getElementById("sidebar-user-level");
+            if (avatarEl) avatarEl.textContent = (userProfile.name || "S").charAt(0).toUpperCase();
+            if (nameEl) nameEl.textContent = userProfile.name;
+            if (levelEl) levelEl.textContent = `Level: ${userProfile.level}`;
+        }
+        function clearAllHistory() {
+            sessions = [];
+            saveSessionsToStorage();
+            closeUserProfileModal();
+            startNewChat();
+            showToast("Semua riwayat percakapan telah dibersihkan.", "info");
+        }
+
+        // Popover Template Pertanyaan Cepat
+        function toggleTemplatesPopover(forceState) {
+            const pop = document.getElementById("templates-popover");
+            if (!pop) return;
+            if (typeof forceState === "boolean") {
+                pop.classList.toggle("hidden", !forceState);
+            } else {
+                pop.classList.toggle("hidden");
+            }
+        }
+        function selectTemplatePrompt(text) {
+            toggleTemplatesPopover(false);
+            triggerQuickPrompt(text);
+        }
+
+        // Voice Input (Web Speech API Bahasa Indonesia)
+        function toggleVoiceInput() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const voiceBtn = document.getElementById("voice-input-btn");
+
+            if (!SpeechRecognition) {
+                showToast("Browser kamu belum mendukung fitur input suara.", "error");
+                return;
+            }
+
+            if (isRecordingVoice && speechRecognition) {
+                speechRecognition.stop();
+                return;
+            }
+
+            speechRecognition = new SpeechRecognition();
+            speechRecognition.lang = "id-ID";
+            speechRecognition.interimResults = false;
+            speechRecognition.maxAlternatives = 1;
+
+            speechRecognition.onstart = () => {
+                isRecordingVoice = true;
+                voiceBtn.classList.add("bg-red-500/20", "text-red-400", "animate-pulse");
+                showToast("Mendengarkan suara... Silakan bicara.", "info");
+            };
+
+            speechRecognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                const input = document.getElementById("user-input");
+                input.value = (input.value ? input.value + " " : "") + transcript;
+                autoResizeInput(input);
+                input.focus();
+            };
+
+            speechRecognition.onerror = () => {
+                showToast("Gagal menangkap suara. Pastikan izin mikrofon aktif.", "error");
+            };
+
+            speechRecognition.onend = () => {
+                isRecordingVoice = false;
+                voiceBtn.classList.remove("bg-red-500/20", "text-red-400", "animate-pulse");
+            };
+
+            speechRecognition.start();
         }
 
         function onModeChange() {
@@ -1482,6 +1422,7 @@
             e.preventDefault();
             if (isGenerating) return;
 
+            toggleTemplatesPopover(false);
             const input = document.getElementById("user-input");
             const text = input.value.trim();
             if (!text) return;
@@ -1489,7 +1430,6 @@
             input.value = "";
             input.style.height = "auto";
 
-            // Buat sesi baru jika belum ada sesi aktif
             if (!activeSessionId) {
                 const newId = "session-" + Date.now();
                 const shortTitle = text.length > 32 ? text.substring(0, 32) + "..." : text;
@@ -1509,6 +1449,7 @@
 
             const currentSession = sessions.find(s => s.id === activeSessionId);
             currentSession.messages.push({ role: "user", text });
+            saveSessionsToStorage();
 
             renderMessageBubble("user", text);
             scrollToChatBottom();
@@ -1521,9 +1462,13 @@
             if (!data) return null;
             if (typeof data === "string") return data;
             if (typeof data.reply === "string" && data.reply.trim()) return data.reply;
+            if (typeof data.output === "string" && data.output.trim()) return data.output;
+            if (typeof data.text === "string" && data.text.trim()) return data.text;
             if (Array.isArray(data) && data.length > 0) {
                 const first = data[0];
                 if (typeof first?.reply === "string" && first.reply.trim()) return first.reply;
+                if (typeof first?.output === "string" && first.output.trim()) return first.output;
+                if (typeof first?.text === "string" && first.text.trim()) return first.text;
                 if (typeof first?.json?.reply === "string" && first.json.reply.trim()) return first.json.reply;
             }
             if (typeof data.data?.reply === "string" && data.data.reply.trim()) return data.data.reply;
@@ -1536,14 +1481,22 @@
             setComposerEnabled(false);
             const typingId = appendTypingIndicator();
 
+            const modePrefixes = {
+                coach: "",
+                pemula: "[Mode Pemula - Jelaskan dengan langkah sederhana] ",
+                audit: "[Mode Audit Mendalam - Berikan analisis rinci & terstruktur] "
+            };
+            const payloadMessage = `${modePrefixes[selectedMode] || ""}${userMessage}`;
+
             try {
                 const res = await fetch(N8N_WEBHOOK_URL, {
                     method: "POST",
                     headers: {
-                        "Content-Type": "application/json"
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
                     },
                     body: JSON.stringify({
-                        message: userMessage
+                        message: payloadMessage
                     })
                 });
 
@@ -1551,8 +1504,14 @@
                     throw new Error(`HTTP Error ${res.status}`);
                 }
 
-                const data = await res.json();
-                const replyText = extractWebhookReply(data);
+                const rawText = await res.text();
+                let replyText = null;
+                try {
+                    const data = JSON.parse(rawText);
+                    replyText = extractWebhookReply(data);
+                } catch (e) {
+                    if (rawText && rawText.trim()) replyText = rawText.trim();
+                }
 
                 if (!replyText) {
                     throw new Error("Properti 'reply' tidak ditemukan pada respons server.");
@@ -1562,6 +1521,7 @@
 
                 const { cleanText, followUps } = parseFollowUpQuestions(replyText);
                 session.messages.push({ role: "model", text: cleanText });
+                saveSessionsToStorage();
 
                 renderMessageBubble("model", cleanText, true, followUps);
                 scrollToChatBottom();
@@ -1569,13 +1529,21 @@
                 removeTypingIndicator(typingId);
                 const errMsg = "Maaf, koneksi ke server **EVAN AI** sedang mengalami kendala. Pastikan koneksi internetmu stabil lalu coba kirim ulang pertanyaanmu ya! 🌱";
                 session.messages.push({ role: "model", text: errMsg });
-                renderMessageBubble("model", errMsg);
+                saveSessionsToStorage();
+                renderMessageBubble("model", errMsg, true, [], userMessage);
                 scrollToChatBottom();
                 showToast("Gagal terhubung ke server EVAN AI.", "error");
             } finally {
                 isGenerating = false;
                 setComposerEnabled(true);
             }
+        }
+
+        async function retryMainChatMessage(userMessage) {
+            if (isGenerating || !activeSessionId) return;
+            const currentSession = sessions.find(s => s.id === activeSessionId);
+            if (!currentSession) return;
+            await fetchEvanWebhookResponse(currentSession, userMessage);
         }
 
         // Ekstrak Pertanyaan Lanjutan dari Komentar Tersembunyi
@@ -1597,7 +1565,7 @@
         }
 
         // Render Gelembung Pesan Chat
-        function renderMessageBubble(role, text, isNew = true, followUps = []) {
+        function renderMessageBubble(role, text, isNew = true, followUps = [], retryPrompt = "") {
             const container = document.getElementById("chat-messages-container");
             const wrapper = document.createElement("div");
 
@@ -1622,6 +1590,15 @@
                     `).join("");
                     followUpHtml = `<div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-white/[0.06]">${buttons}</div>`;
                 }
+
+                const retryBtnHtml = retryPrompt
+                    ? `<div class="mt-3 pt-2.5 border-t border-white/[0.06]">
+                           <button type="button" onclick="retryMainChatMessage('${escapeAttr(retryPrompt)}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emeraldGlow-500/15 hover:bg-emeraldGlow-500/25 border border-emeraldGlow-400/35 text-xs font-medium text-emeraldGlow-300 transition">
+                               <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                               <span>Coba Kirim Ulang</span>
+                           </button>
+                       </div>`
+                    : "";
 
                 const msgUniqueId = "msg-" + Math.random().toString(36).substring(2, 9);
 
@@ -1648,14 +1625,21 @@
                     <div class="flex-1 min-w-0">
                         <div class="flex items-center justify-between mb-1">
                             <span class="text-xs font-semibold text-emeraldGlow-300">EVAN AI</span>
-                            <button onclick="copyMessageText('${msgUniqueId}')" class="text-[11px] text-slate-500 hover:text-slate-300 flex items-center gap-1 transition" title="Salin jawaban">
-                                <i data-lucide="copy" class="w-3 h-3"></i>
-                                <span>Salin</span>
-                            </button>
+                            <div class="flex items-center gap-3">
+                                <button type="button" onclick="saveToActionPlan('${msgUniqueId}')" class="text-[11px] text-slate-500 hover:text-emeraldGlow-300 flex items-center gap-1 transition" title="Simpan ke Rencana Aksi">
+                                    <i data-lucide="bookmark-plus" class="w-3 h-3"></i>
+                                    <span>Simpan Aksi</span>
+                                </button>
+                                <button type="button" onclick="copyMessageText('${msgUniqueId}', this)" class="text-[11px] text-slate-500 hover:text-slate-300 flex items-center gap-1 transition" title="Salin jawaban">
+                                    <i data-lucide="copy" class="w-3 h-3"></i>
+                                    <span>Salin</span>
+                                </button>
+                            </div>
                         </div>
                         <div id="${msgUniqueId}" class="bg-white/[0.03] border border-white/[0.07] rounded-2xl rounded-tl-sm px-4 py-3.5 text-sm prose-eco">
                             ${formattedHtml}
                             ${followUpHtml}
+                            ${retryBtnHtml}
                         </div>
                     </div>
                 `;
@@ -1694,7 +1678,7 @@
         }
 
         // Salin Teks Balasan (Menggunakan execCommand agar kompatibel di iframe)
-        function copyMessageText(elementId) {
+        function copyMessageText(elementId, btnEl) {
             const el = document.getElementById(elementId);
             if (!el) return;
             const text = el.innerText;
@@ -1704,6 +1688,14 @@
             ta.select();
             document.execCommand("copy");
             document.body.removeChild(ta);
+            if (btnEl) {
+                const labelSpan = btnEl.querySelector("span");
+                if (labelSpan) {
+                    const prev = labelSpan.textContent;
+                    labelSpan.textContent = "Tersalin!";
+                    setTimeout(() => { labelSpan.textContent = prev; }, 1800);
+                }
+            }
             showToast("Saran Evan disalin ke clipboard!", "success");
         }
 
@@ -1779,7 +1771,6 @@
                 </div>
             `;
 
-            // Pastikan kontras teks pada gelembung putih tetap terbaca tajam
             if (!isError) {
                 row.querySelectorAll("p, li").forEach(el => {
                     el.style.color = "#1E293B";
@@ -1860,7 +1851,8 @@
                 const response = await fetch(N8N_WEBHOOK_URL, {
                     method: "POST",
                     headers: {
-                        "Content-Type": "application/json"
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
                     },
                     body: JSON.stringify({
                         message: userMessage
@@ -1871,8 +1863,14 @@
                     throw new Error(`Server merespons dengan status ${response.status}`);
                 }
 
-                const data = await response.json();
-                const replyText = extractWebhookReply(data);
+                const rawText = await response.text();
+                let replyText = null;
+                try {
+                    const data = JSON.parse(rawText);
+                    replyText = extractWebhookReply(data);
+                } catch (e) {
+                    if (rawText && rawText.trim()) replyText = rawText.trim();
+                }
 
                 if (!replyText) {
                     throw new Error("Format balasan dari server tidak valid.");
@@ -1895,25 +1893,6 @@
                 }
                 if (sendBtn) sendBtn.disabled = false;
             }
-        }
-
-        function removeTypingIndicator(id) {
-            const el = document.getElementById(id);
-            if (el) el.remove();
-        }
-
-        // Salin Teks Balasan (Menggunakan execCommand agar kompatibel di iframe)
-        function copyMessageText(elementId) {
-            const el = document.getElementById(elementId);
-            if (!el) return;
-            const text = el.innerText;
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand("copy");
-            document.body.removeChild(ta);
-            showToast("Saran Raka disalin ke clipboard!", "success");
         }
 
         // Markdown Formatter Aman & Bersih
